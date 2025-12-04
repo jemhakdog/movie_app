@@ -1,0 +1,2093 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Media API",
+        "description": "A comprehensive API for media content management",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/v1/auth/register": {
+            "post": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Register User",
+                "description": "Register a new user\n\nArgs:\n    user_data: User registration data\n    db: Database session\n\nReturns:\n    Created user data",
+                "operationId": "register_user_api_v1_auth_register_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserCreate"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserRead"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/login": {
+            "post": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Login User",
+                "description": "Authenticate user and return JWT tokens\n\nArgs:\n    request: FastAPI request object\n    username: Username from form data\n    password: Password from form data\n    db: Database session\n\nReturns:\n    JWT tokens",
+                "operationId": "login_user_api_v1_auth_login_post",
+                "requestBody": {
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/components/schemas/Body_login_user_api_v1_auth_login_post"
+                                    }
+                                ],
+                                "title": "Body"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Token"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/me": {
+            "get": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Get Current User Profile",
+                "description": "Get current user profile\n\nArgs:\n    current_user: Authenticated user\n\nReturns:\n    Current user data",
+                "operationId": "get_current_user_profile_api_v1_auth_me_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserRead"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Update Current User Profile",
+                "description": "Update current user profile\n\nArgs:\n    user_data: User data to update\n    current_user: Authenticated user\n    db: Database session\n\nReturns:\n    Updated user data",
+                "operationId": "update_current_user_profile_api_v1_auth_me_put",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserUpdate"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserRead"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Delete Current User",
+                "description": "Delete current user account\n\nArgs:\n    current_user: Authenticated user\n    db: Database session",
+                "operationId": "delete_current_user_api_v1_auth_me_delete",
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/auth/password": {
+            "put": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Change Password",
+                "description": "Change user password\n\nArgs:\n    password_data: Dictionary containing current_password and new_password\n    current_user: Authenticated user\n    db: Database session\n\nReturns:\n    Updated user data",
+                "operationId": "change_password_api_v1_auth_password_put",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "title": "Password Data"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserRead"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/auth/refresh": {
+            "post": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Refresh Tokens",
+                "description": "Refresh access token using refresh token\n\nArgs:\n    refresh_token_data: Dictionary containing refresh_token\n    db: Database session\n\nReturns:\n    New JWT tokens",
+                "operationId": "refresh_tokens_api_v1_auth_refresh_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "title": "Refresh Token Data"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Token"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/users/{user_id}": {
+            "get": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Get User By Id",
+                "description": "Get user by ID (admin only)\n\nArgs:\n    user_id: User ID\n    current_user: Authenticated user\n    db: Database session\n\nReturns:\n    User data",
+                "operationId": "get_user_by_id_api_v1_auth_users__user_id__get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "User Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserRead"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/users/username/{username}": {
+            "get": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Get User By Username",
+                "description": "Get user by username (admin only)\n\nArgs:\n    username: Username\n    current_user: Authenticated user\n    db: Database session\n\nReturns:\n    User data",
+                "operationId": "get_user_by_username_api_v1_auth_users_username__username__get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "username",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Username"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserRead"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/content/health": {
+            "get": {
+                "tags": [
+                    "content"
+                ],
+                "summary": "Health Check",
+                "operationId": "health_check_api_v1_content_health_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/content/discovery/trending": {
+            "get": {
+                "tags": [
+                    "content",
+                    "content-discovery"
+                ],
+                "summary": "Get Trending Content",
+                "description": "Get trending movies and TV shows.\n\nArgs:\n    media_type: Type of media (all, movie, tv, person)\n    time_window: Time window (day, week)\n    page: Page number for pagination\n\nReturns:\n    Dictionary containing trending media data",
+                "operationId": "get_trending_content_api_v1_content_discovery_trending_get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "media_type",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "description": "Type of media (all, movie, tv, person)",
+                            "default": "all",
+                            "title": "Media Type"
+                        },
+                        "description": "Type of media (all, movie, tv, person)"
+                    },
+                    {
+                        "name": "time_window",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "description": "Time window (day, week)",
+                            "default": "day",
+                            "title": "Time Window"
+                        },
+                        "description": "Time window (day, week)"
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "description": "Page number for pagination",
+                            "default": 1,
+                            "title": "Page"
+                        },
+                        "description": "Page number for pagination"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "title": "Response Get Trending Content Api V1 Content Discovery Trending Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/content/discovery/movies/popular": {
+            "get": {
+                "tags": [
+                    "content",
+                    "content-discovery"
+                ],
+                "summary": "Get Popular Movies",
+                "description": "Get popular movies.\n\nArgs:\n    page: Page number for pagination\n\nReturns:\n    Dictionary containing popular movies data",
+                "operationId": "get_popular_movies_api_v1_content_discovery_movies_popular_get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "description": "Page number for pagination",
+                            "default": 1,
+                            "title": "Page"
+                        },
+                        "description": "Page number for pagination"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "title": "Response Get Popular Movies Api V1 Content Discovery Movies Popular Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/content/discovery/movies/top-rated": {
+            "get": {
+                "tags": [
+                    "content",
+                    "content-discovery"
+                ],
+                "summary": "Get Top Rated Movies",
+                "description": "Get top rated movies.\n\nArgs:\n    page: Page number for pagination\n\nReturns:\n    Dictionary containing top rated movies data",
+                "operationId": "get_top_rated_movies_api_v1_content_discovery_movies_top_rated_get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "description": "Page number for pagination",
+                            "default": 1,
+                            "title": "Page"
+                        },
+                        "description": "Page number for pagination"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "title": "Response Get Top Rated Movies Api V1 Content Discovery Movies Top Rated Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/content/discovery/movies/upcoming": {
+            "get": {
+                "tags": [
+                    "content",
+                    "content-discovery"
+                ],
+                "summary": "Get Upcoming Movies",
+                "description": "Get upcoming movies.\n\nArgs:\n    page: Page number for pagination\n\nReturns:\n    Dictionary containing upcoming movies data",
+                "operationId": "get_upcoming_movies_api_v1_content_discovery_movies_upcoming_get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "description": "Page number for pagination",
+                            "default": 1,
+                            "title": "Page"
+                        },
+                        "description": "Page number for pagination"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "title": "Response Get Upcoming Movies Api V1 Content Discovery Movies Upcoming Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/content/discovery/tv/popular": {
+            "get": {
+                "tags": [
+                    "content",
+                    "content-discovery"
+                ],
+                "summary": "Get Popular Tv",
+                "description": "Get popular TV shows with optional region filtering.\n\nArgs:\n    region: Optional region code (e.g., 'KR' for Korean dramas)\n    page: Page number for pagination\n\nReturns:\n    Dictionary containing popular TV shows data",
+                "operationId": "get_popular_tv_api_v1_content_discovery_tv_popular_get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "region",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "description": "Optional region code (e.g., 'KR' for Korean dramas)",
+                            "title": "Region"
+                        },
+                        "description": "Optional region code (e.g., 'KR' for Korean dramas)"
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "description": "Page number for pagination",
+                            "default": 1,
+                            "title": "Page"
+                        },
+                        "description": "Page number for pagination"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "title": "Response Get Popular Tv Api V1 Content Discovery Tv Popular Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/content/discovery/anime/popular": {
+            "get": {
+                "tags": [
+                    "content",
+                    "content-discovery"
+                ],
+                "summary": "Get Popular Anime",
+                "description": "Get popular anime (genre 16 + original language 'ja').\n\nArgs:\n    page: Page number for pagination\n\nReturns:\n    Dictionary containing popular anime data",
+                "operationId": "get_popular_anime_api_v1_content_discovery_anime_popular_get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "description": "Page number for pagination",
+                            "default": 1,
+                            "title": "Page"
+                        },
+                        "description": "Page number for pagination"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "title": "Response Get Popular Anime Api V1 Content Discovery Anime Popular Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/content/discovery/genres": {
+            "get": {
+                "tags": [
+                    "content",
+                    "content-discovery"
+                ],
+                "summary": "Get Genres",
+                "description": "Get available genres for movies or TV.\n\nArgs:\n    media_type: Type of media (movie, tv)\n\nReturns:\n    Dictionary containing genre data",
+                "operationId": "get_genres_api_v1_content_discovery_genres_get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "media_type",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "description": "Type of media (movie, tv)",
+                            "default": "movie",
+                            "title": "Media Type"
+                        },
+                        "description": "Type of media (movie, tv)"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "title": "Response Get Genres Api V1 Content Discovery Genres Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/media/health": {
+            "get": {
+                "tags": [
+                    "media"
+                ],
+                "summary": "Health Check",
+                "operationId": "health_check_api_v1_media_health_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/media/movies/{movie_id}": {
+            "get": {
+                "tags": [
+                    "media"
+                ],
+                "summary": "Get Movie Details",
+                "description": "Get full details, cast, and similar movies for a specific Movie ID.\n\nArgs:\n    movie_id: TMDB Movie ID\n    current_user: Authenticated user\n\nReturns:\n    Dictionary containing movie details, cast, and similar movies",
+                "operationId": "get_movie_details_api_v1_media_movies__movie_id__get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "movie_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Movie Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "title": "Response Get Movie Details Api V1 Media Movies  Movie Id  Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/media/tv/{tv_id}": {
+            "get": {
+                "tags": [
+                    "media"
+                ],
+                "summary": "Get Tv Show Details",
+                "description": "Get full details for a specific TV Show.\n\nArgs:\n    tv_id: TMDB TV Show ID\n    current_user: Authenticated user\n\nReturns:\n    Dictionary containing TV show details",
+                "operationId": "get_tv_show_details_api_v1_media_tv__tv_id__get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "tv_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Tv Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "title": "Response Get Tv Show Details Api V1 Media Tv  Tv Id  Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/media/tv/{tv_id}/seasons/{season_number}": {
+            "get": {
+                "tags": [
+                    "media"
+                ],
+                "summary": "Get Season Details",
+                "description": "Get details for a specific season (episode list).\n\nArgs:\n    tv_id: TMDB TV Show ID\n    season_number: Season number\n    current_user: Authenticated user\n\nReturns:\n    Dictionary containing season details and episode list",
+                "operationId": "get_season_details_api_v1_media_tv__tv_id__seasons__season_number__get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "tv_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Tv Id"
+                        }
+                    },
+                    {
+                        "name": "season_number",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Season Number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "title": "Response Get Season Details Api V1 Media Tv  Tv Id  Seasons  Season Number  Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/search/health": {
+            "get": {
+                "tags": [
+                    "search"
+                ],
+                "summary": "Health Check",
+                "operationId": "health_check_api_v1_search_health_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/search/": {
+            "get": {
+                "tags": [
+                    "search"
+                ],
+                "summary": "Search Media",
+                "description": "Search for movies, TV shows, or both using TMDB API.\n\nArgs:\n    query: Search query term\n    media_type: Type of media to search (multi, movie, tv, person)\n    page: Page number for pagination\n    current_user: Authenticated user\n\nReturns:\n    Dictionary containing search results from TMDB",
+                "operationId": "search_media_api_v1_search__get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "query",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "Search query term",
+                            "title": "Query"
+                        },
+                        "description": "Search query term"
+                    },
+                    {
+                        "name": "media_type",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "description": "Type of media to search (multi, movie, tv, person)",
+                            "default": "multi",
+                            "title": "Media Type"
+                        },
+                        "description": "Type of media to search (multi, movie, tv, person)"
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "description": "Page number for pagination",
+                            "default": 1,
+                            "title": "Page"
+                        },
+                        "description": "Page number for pagination"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "title": "Response Search Media Api V1 Search  Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/library/watchlist": {
+            "get": {
+                "tags": [
+                    "library"
+                ],
+                "summary": "Get Watchlist",
+                "description": "Get the user's saved watchlist\n\nArgs:\n    current_user: Authenticated user\n    db: Database session\n\nReturns:\n    List of watchlist items",
+                "operationId": "get_watchlist_api_v1_library_watchlist_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "items": {
+                                        "$ref": "#/components/schemas/WatchlistItemRead"
+                                    },
+                                    "type": "array",
+                                    "title": "Response Get Watchlist Api V1 Library Watchlist Get"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "library"
+                ],
+                "summary": "Add To Watchlist",
+                "description": "Add a movie/show to the watchlist\n\nArgs:\n    item_data: Watchlist item data\n    current_user: Authenticated user\n    db: Database session\n\nReturns:\n    Created watchlist item",
+                "operationId": "add_to_watchlist_api_v1_library_watchlist_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/WatchlistItemCreate"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/WatchlistItemRead"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/library/watchlist/{item_id}": {
+            "delete": {
+                "tags": [
+                    "library"
+                ],
+                "summary": "Remove From Watchlist",
+                "description": "Remove an item from the watchlist\n\nArgs:\n    item_id: ID of the watchlist item to remove\n    current_user: Authenticated user\n    db: Database session\n\nReturns:\n    None",
+                "operationId": "remove_from_watchlist_api_v1_library_watchlist__item_id__delete",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "item_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Item Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/library/history": {
+            "get": {
+                "tags": [
+                    "library"
+                ],
+                "summary": "Get Viewing History",
+                "description": "Get user's viewing history\n\nArgs:\n    current_user: Authenticated user\n    db: Database session\n    limit: Maximum number of history items to return\n\nReturns:\n    List of viewing history items",
+                "operationId": "get_viewing_history_api_v1_library_history_get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "integer"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "description": "Maximum number of history items to return",
+                            "default": 100,
+                            "title": "Limit"
+                        },
+                        "description": "Maximum number of history items to return"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ViewingHistoryRead"
+                                    },
+                                    "title": "Response Get Viewing History Api V1 Library History Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "library"
+                ],
+                "summary": "Log Viewing History",
+                "description": "Log that a user watched an item\n\nArgs:\n    history_data: Viewing history data\n    current_user: Authenticated user\n    db: Database session\n\nReturns:\n    Created viewing history item",
+                "operationId": "log_viewing_history_api_v1_library_history_post",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ViewingHistoryCreate"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ViewingHistoryRead"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "library"
+                ],
+                "summary": "Clear Viewing History",
+                "description": "Clear viewing history\n\nArgs:\n    current_user: Authenticated user\n    db: Database session\n\nReturns:\n    None",
+                "operationId": "clear_viewing_history_api_v1_library_history_delete",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    }
+                }
+            }
+        },
+        "/api/v1/library/stats": {
+            "get": {
+                "tags": [
+                    "library"
+                ],
+                "summary": "Get Library Stats",
+                "description": "Get statistics about user's library\n\nArgs:\n    current_user: Authenticated user\n    db: Database session\n\nReturns:\n    Library statistics",
+                "operationId": "get_library_stats_api_v1_library_stats_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LibraryStats"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/library/watchlist/media/{media_id}": {
+            "delete": {
+                "tags": [
+                    "library"
+                ],
+                "summary": "Remove From Watchlist By Media Id",
+                "description": "Remove an item from watchlist by media ID and type\n\nArgs:\n    media_id: Media ID to remove\n    media_type: Type of media\n    current_user: Authenticated user\n    db: Database session\n\nReturns:\n    None",
+                "operationId": "remove_from_watchlist_by_media_id_api_v1_library_watchlist_media__media_id__delete",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "media_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Media Id"
+                        }
+                    },
+                    {
+                        "name": "media_type",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "description": "Type of media (movie, tv, etc.)",
+                            "title": "Media Type"
+                        },
+                        "description": "Type of media (movie, tv, etc.)"
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/library/health": {
+            "get": {
+                "tags": [
+                    "library"
+                ],
+                "summary": "Health Check",
+                "operationId": "health_check_api_v1_library_health_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Body_login_user_api_v1_auth_login_post": {
+                "properties": {
+                    "username": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Username"
+                    },
+                    "password": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Password"
+                    }
+                },
+                "type": "object",
+                "title": "Body_login_user_api_v1_auth_login_post"
+            },
+            "HTTPValidationError": {
+                "properties": {
+                    "detail": {
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        },
+                        "type": "array",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "title": "HTTPValidationError"
+            },
+            "LibraryStats": {
+                "properties": {
+                    "watchlist_count": {
+                        "type": "integer",
+                        "title": "Watchlist Count",
+                        "default": 0
+                    },
+                    "history_count": {
+                        "type": "integer",
+                        "title": "History Count",
+                        "default": 0
+                    },
+                    "total_watch_time": {
+                        "type": "integer",
+                        "title": "Total Watch Time",
+                        "default": 0
+                    },
+                    "completed_items": {
+                        "type": "integer",
+                        "title": "Completed Items",
+                        "default": 0
+                    }
+                },
+                "type": "object",
+                "title": "LibraryStats",
+                "description": "Schema for library statistics"
+            },
+            "Token": {
+                "properties": {
+                    "access_token": {
+                        "type": "string",
+                        "title": "Access Token"
+                    },
+                    "token_type": {
+                        "type": "string",
+                        "title": "Token Type",
+                        "default": "bearer"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "access_token"
+                ],
+                "title": "Token",
+                "description": "Schema for JWT token response"
+            },
+            "UserCreate": {
+                "properties": {
+                    "username": {
+                        "type": "string",
+                        "maxLength": 50,
+                        "minLength": 3,
+                        "pattern": "^[a-zA-Z0-9_]+$",
+                        "title": "Username"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "title": "Email"
+                    },
+                    "full_name": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 100
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Full Name"
+                    },
+                    "password": {
+                        "type": "string",
+                        "maxLength": 50,
+                        "minLength": 8,
+                        "title": "Password"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "username",
+                    "email",
+                    "password"
+                ],
+                "title": "UserCreate",
+                "description": "Schema for user creation"
+            },
+            "UserRead": {
+                "properties": {
+                    "username": {
+                        "type": "string",
+                        "maxLength": 50,
+                        "minLength": 3,
+                        "pattern": "^[a-zA-Z0-9_]+$",
+                        "title": "Username"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "title": "Email"
+                    },
+                    "full_name": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 100
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Full Name"
+                    },
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "is_active": {
+                        "type": "boolean",
+                        "title": "Is Active"
+                    },
+                    "is_superuser": {
+                        "type": "boolean",
+                        "title": "Is Superuser"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Updated At"
+                    },
+                    "last_login": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Last Login"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "username",
+                    "email",
+                    "id",
+                    "is_active",
+                    "is_superuser",
+                    "created_at",
+                    "updated_at"
+                ],
+                "title": "UserRead",
+                "description": "Schema for reading user data"
+            },
+            "UserUpdate": {
+                "properties": {
+                    "username": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 50,
+                                "minLength": 3,
+                                "pattern": "^[a-zA-Z0-9_]+$"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Username"
+                    },
+                    "email": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "email"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Email"
+                    },
+                    "full_name": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 100
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Full Name"
+                    },
+                    "password": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 50,
+                                "minLength": 8
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Password"
+                    }
+                },
+                "type": "object",
+                "title": "UserUpdate",
+                "description": "Schema for updating user data"
+            },
+            "ValidationError": {
+                "properties": {
+                    "loc": {
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Location"
+                    },
+                    "msg": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Error Type"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "title": "ValidationError"
+            },
+            "ViewingHistoryCreate": {
+                "properties": {
+                    "media_id": {
+                        "type": "integer",
+                        "title": "Media Id",
+                        "description": "TMDB ID or similar identifier"
+                    },
+                    "media_type": {
+                        "type": "string",
+                        "title": "Media Type",
+                        "description": "Type of media (movie, tv, etc.)"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title",
+                        "description": "Title of the media"
+                    },
+                    "poster_path": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Poster Path",
+                        "description": "Path to poster image"
+                    },
+                    "overview": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Overview",
+                        "description": "Brief description of the media"
+                    },
+                    "release_date": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Release Date",
+                        "description": "Release date of the media"
+                    },
+                    "duration_watched": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Duration Watched",
+                        "description": "Duration watched in seconds"
+                    },
+                    "is_completed": {
+                        "type": "boolean",
+                        "title": "Is Completed",
+                        "description": "Whether the media was fully watched",
+                        "default": false
+                    },
+                    "extra_data": {
+                        "anyOf": [
+                            {
+                                "type": "object"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Extra Data",
+                        "description": "Additional metadata"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "media_id",
+                    "media_type",
+                    "title"
+                ],
+                "title": "ViewingHistoryCreate",
+                "description": "Schema for creating a viewing history item"
+            },
+            "ViewingHistoryRead": {
+                "properties": {
+                    "media_id": {
+                        "type": "integer",
+                        "title": "Media Id",
+                        "description": "TMDB ID or similar identifier"
+                    },
+                    "media_type": {
+                        "type": "string",
+                        "title": "Media Type",
+                        "description": "Type of media (movie, tv, etc.)"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title",
+                        "description": "Title of the media"
+                    },
+                    "poster_path": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Poster Path",
+                        "description": "Path to poster image"
+                    },
+                    "overview": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Overview",
+                        "description": "Brief description of the media"
+                    },
+                    "release_date": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Release Date",
+                        "description": "Release date of the media"
+                    },
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "user_id": {
+                        "type": "integer",
+                        "title": "User Id"
+                    },
+                    "watched_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Watched At"
+                    },
+                    "duration_watched": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Duration Watched"
+                    },
+                    "is_completed": {
+                        "type": "boolean",
+                        "title": "Is Completed"
+                    },
+                    "metadata": {
+                        "anyOf": [
+                            {
+                                "type": "object"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Metadata"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Updated At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "media_id",
+                    "media_type",
+                    "title",
+                    "id",
+                    "user_id",
+                    "watched_at",
+                    "duration_watched",
+                    "is_completed",
+                    "metadata",
+                    "created_at",
+                    "updated_at"
+                ],
+                "title": "ViewingHistoryRead",
+                "description": "Schema for reading a viewing history item"
+            },
+            "WatchlistItemCreate": {
+                "properties": {
+                    "media_id": {
+                        "type": "integer",
+                        "title": "Media Id",
+                        "description": "TMDB ID or similar identifier"
+                    },
+                    "media_type": {
+                        "type": "string",
+                        "title": "Media Type",
+                        "description": "Type of media (movie, tv, etc.)"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title",
+                        "description": "Title of the media"
+                    },
+                    "poster_path": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Poster Path",
+                        "description": "Path to poster image"
+                    },
+                    "overview": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Overview",
+                        "description": "Brief description of the media"
+                    },
+                    "release_date": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Release Date",
+                        "description": "Release date of the media"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "media_id",
+                    "media_type",
+                    "title"
+                ],
+                "title": "WatchlistItemCreate",
+                "description": "Schema for creating a watchlist item"
+            },
+            "WatchlistItemRead": {
+                "properties": {
+                    "media_id": {
+                        "type": "integer",
+                        "title": "Media Id",
+                        "description": "TMDB ID or similar identifier"
+                    },
+                    "media_type": {
+                        "type": "string",
+                        "title": "Media Type",
+                        "description": "Type of media (movie, tv, etc.)"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title",
+                        "description": "Title of the media"
+                    },
+                    "poster_path": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Poster Path",
+                        "description": "Path to poster image"
+                    },
+                    "overview": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Overview",
+                        "description": "Brief description of the media"
+                    },
+                    "release_date": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Release Date",
+                        "description": "Release date of the media"
+                    },
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "user_id": {
+                        "type": "integer",
+                        "title": "User Id"
+                    },
+                    "added_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Added At"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Updated At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "media_id",
+                    "media_type",
+                    "title",
+                    "id",
+                    "user_id",
+                    "added_at",
+                    "created_at",
+                    "updated_at"
+                ],
+                "title": "WatchlistItemRead",
+                "description": "Schema for reading a watchlist item"
+            }
+        },
+        "securitySchemes": {
+            "OAuth2PasswordBearer": {
+                "type": "oauth2",
+                "flows": {
+                    "password": {
+                        "scopes": {},
+                        "tokenUrl": "/api/v1/auth/login"
+                    }
+                }
+            }
+        }
+    }
+}

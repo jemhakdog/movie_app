@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Details - StreamFlix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-950 text-gray-100 font-sans antialiased">
+
+    <!-- Hero Backdrop -->
+    <div id="backdrop" class="fixed inset-0 h-screen w-full bg-cover bg-center opacity-20 z-0"></div>
+    <div class="fixed inset-0 h-screen w-full bg-gradient-to-t from-gray-950 via-gray-950/80 to-transparent z-0"></div>
+
+    <div class="relative z-10 min-h-screen flex flex-col">
+        <!-- Content Container -->
+        <main class="container mx-auto px-4 py-24 flex-grow">
+            <div id="details-container" class="flex flex-col md:flex-row gap-8 animate-fade-in">
+                <!-- Loading State -->
+                <div class="w-full flex justify-center items-center h-64">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600"></div>
+                </div>
+            </div>
+
+            <!-- Cast Section -->
+            <section id="cast-section" class="mt-16 hidden">
+                <h2 class="text-2xl font-bold mb-6 text-white border-l-4 border-red-600 pl-4">Top Cast</h2>
+                <div id="cast-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                </div>
+            </section>
+
+            <!-- Similar Section -->
+            <section id="similar-section" class="mt-16 hidden">
+                <h2 class="text-2xl font-bold mb-6 text-white border-l-4 border-red-600 pl-4">Similar Titles</h2>
+                <div id="similar-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                </div>
+            </section>
+        </main>
+
+        <!-- Video Player Modal -->
+        <div id="video-modal" class="fixed inset-0 bg-black bg-opacity-95 z-50 hidden flex items-center justify-center">
+            <div class="relative w-full h-full max-w-7xl mx-auto p-4 flex flex-col">
+                <!-- Close Button -->
+                <button id="close-modal"
+                    class="absolute top-4 right-4 z-10 bg-gray-800 hover:bg-gray-700 text-white rounded-full p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+
+                <!-- TV Show: Season/Episode Selector (hidden for movies) -->
+                <div id="episode-selector" class="hidden mb-4 bg-gray-900 p-4 rounded-lg">
+                    <div class="flex flex-wrap gap-4">
+                        <div>
+                            <label for="season-select"
+                                class="block text-sm font-medium text-gray-300 mb-2">Season</label>
+                            <select id="season-select"
+                                class="bg-gray-800 text-white px-4 py-2 rounded border border-gray-700 focus:outline-none focus:border-red-600">
+                                <!-- Options will be populated dynamically -->
+                            </select>
+                        </div>
+                        <div class="flex-grow">
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Episodes</label>
+                            <div id="episode-list" class="flex flex-wrap gap-2">
+                                <!-- Episodes will be populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Player -->
+                <div class="flex-grow relative">
+                    <iframe id="video-player" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+
+        <footer class="bg-black/50 py-8 mt-12 text-center text-gray-500 relative z-10">
+            <p>&copy; 2024 StreamFlix. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script type="module" src="js/details.js"></script>
+</body>
+
+</html>

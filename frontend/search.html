@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search - StreamFlix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-950 text-gray-100 font-sans antialiased">
+
+    <main class="container mx-auto px-4 py-24 min-h-screen">
+        <div class="max-w-3xl mx-auto mb-12">
+            <h1 class="text-3xl font-bold mb-6 text-center">Find Movies & TV Shows</h1>
+            <form id="search-form" class="relative">
+                <input type="text" id="search-input" placeholder="Search for titles..."
+                    class="w-full bg-gray-800 text-white px-6 py-4 rounded-full text-lg focus:outline-none focus:ring-2 focus:ring-red-600 shadow-lg pl-14">
+                <svg class="w-6 h-6 text-gray-400 absolute left-5 top-1/2 transform -translate-y-1/2" fill="none"
+                    stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <button type="submit"
+                    class="absolute right-2 top-2 bottom-2 bg-red-600 text-white px-6 rounded-full font-bold hover:bg-red-700 transition">Search</button>
+            </form>
+        </div>
+
+        <div id="results-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+            <!-- Results will appear here -->
+        </div>
+
+        <div id="no-results" class="hidden text-center text-gray-500 mt-12">
+            <p class="text-xl">No results found.</p>
+        </div>
+    </main>
+
+    <script type="module" src="js/search.js"></script>
+</body>
+
+</html>

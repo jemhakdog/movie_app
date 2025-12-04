@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Library - StreamFlix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-950 text-gray-100 font-sans antialiased">
+
+    <main class="container mx-auto px-4 py-24 min-h-screen">
+        <h1 class="text-3xl font-bold mb-8 border-b border-gray-800 pb-4">My Watchlist</h1>
+
+        <div id="library-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+            <!-- Watchlist items will appear here -->
+        </div>
+
+        <div id="empty-state" class="hidden text-center py-20">
+            <div class="inline-block p-6 bg-gray-900 rounded-full mb-4">
+                <svg class="w-12 h-12 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z">
+                    </path>
+                </svg>
+            </div>
+            <h2 class="text-xl font-bold text-gray-300 mb-2">Your watchlist is empty</h2>
+            <p class="text-gray-500 mb-6">Save movies and shows to track what you want to watch.</p>
+            <a href="index.html" class="bg-red-600 text-white px-6 py-2 rounded hover:bg-red-700 transition">Browse
+                Content</a>
+        </div>
+    </main>
+
+    <script type="module" src="js/library.js"></script>
+</body>
+
+</html>

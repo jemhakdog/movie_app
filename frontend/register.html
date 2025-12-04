@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - StreamFlix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body
+    class="bg-gray-950 text-gray-100 font-sans antialiased flex items-center justify-center min-h-screen bg-[url('https://assets.nflxext.com/ffe/siteui/vlv3/f841d4c7-10e1-40af-bcae-07a3f8dc141a/f6d7434e-d6de-4185-a6d4-c77a2d08737b/US-en-20220502-popsignuptwoweeks-perspective_alpha_website_medium.jpg')] bg-cover bg-center relative">
+
+    <div class="absolute inset-0 bg-black/60"></div>
+
+    <div class="relative z-10 w-full max-w-md bg-black/75 p-12 rounded-lg shadow-2xl">
+        <h1 class="text-3xl font-bold mb-8 text-white">Sign Up</h1>
+
+        <form id="register-form" class="space-y-6">
+            <div>
+                <input type="text" id="username" placeholder="Username" required
+                    class="w-full bg-gray-700 text-white px-4 py-3 rounded focus:outline-none focus:ring-2 focus:ring-red-600 focus:bg-gray-600 transition">
+            </div>
+            <div>
+                <input type="email" id="email" placeholder="Email Address" required
+                    class="w-full bg-gray-700 text-white px-4 py-3 rounded focus:outline-none focus:ring-2 focus:ring-red-600 focus:bg-gray-600 transition">
+            </div>
+            <div>
+                <input type="text" id="full_name" placeholder="Full Name"
+                    class="w-full bg-gray-700 text-white px-4 py-3 rounded focus:outline-none focus:ring-2 focus:ring-red-600 focus:bg-gray-600 transition">
+            </div>
+            <div>
+                <input type="password" id="password" placeholder="Password" required minlength="8"
+                    class="w-full bg-gray-700 text-white px-4 py-3 rounded focus:outline-none focus:ring-2 focus:ring-red-600 focus:bg-gray-600 transition">
+            </div>
+
+            <div id="error-message" class="text-red-500 text-sm hidden"></div>
+
+            <button type="submit"
+                class="w-full bg-red-600 text-white font-bold py-3 rounded hover:bg-red-700 transition duration-300">
+                Sign Up
+            </button>
+        </form>
+
+        <div class="mt-8 text-gray-400 text-sm">
+            Already have an account? <a href="login.html" class="text-white hover:underline">Sign in now</a>.
+        </div>
+    </div>
+
+    <script type="module" src="js/register.js"></script>
+</body>
+
+</html>

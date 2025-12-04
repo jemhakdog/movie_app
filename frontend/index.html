@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamFlix - Watch Movies & TV Shows</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom scrollbar for horizontal scrolling */
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans antialiased">
+    
+    <!-- Hero Section -->
+    <header id="hero" class="relative h-[80vh] flex items-center justify-center bg-cover bg-center">
+        <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/50 to-transparent"></div>
+        <div class="container mx-auto px-4 relative z-10 pt-20">
+            <div id="hero-content" class="max-w-2xl">
+                <!-- Dynamic Hero Content -->
+                <div class="animate-pulse h-8 w-64 bg-gray-800 rounded mb-4"></div>
+                <div class="animate-pulse h-32 w-full bg-gray-800 rounded mb-6"></div>
+                <div class="animate-pulse h-12 w-32 bg-gray-800 rounded"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 -mt-20 relative z-20 space-y-12">
+        
+        <!-- Trending Section -->
+        <section>
+            <h2 class="text-2xl font-bold mb-4 text-white flex items-center">
+                <span class="w-1 h-6 bg-red-600 mr-3 rounded-full"></span>
+                Trending Now
+            </h2>
+            <div id="trending-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                <!-- Content will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Popular Movies -->
+        <section>
+            <h2 class="text-2xl font-bold mb-4 text-white flex items-center">
+                <span class="w-1 h-6 bg-red-600 mr-3 rounded-full"></span>
+                Popular Movies
+            </h2>
+            <div id="popular-movies-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                <!-- Content will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Top Rated -->
+        <section>
+            <h2 class="text-2xl font-bold mb-4 text-white flex items-center">
+                <span class="w-1 h-6 bg-red-600 mr-3 rounded-full"></span>
+                Top Rated
+            </h2>
+            <div id="top-rated-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                <!-- Content will be loaded here -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 py-8 mt-12 text-center text-gray-500">
+        <p>&copy; 2024 StreamFlix. All rights reserved.</p>
+    </footer>
+
+    <script type="module" src="js/home.js"></script>
+</body>
+</html>

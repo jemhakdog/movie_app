@@ -8,8 +8,9 @@ export function renderNavbar() {
         <div class="container mx-auto flex justify-between items-center">
             <a href="index.html" class="text-2xl font-bold text-red-600">StreamFlix</a>
             <div class="flex items-center space-x-6">
-                <a href="index.html" class="hover:text-gray-300">Home</a>
-                <a href="search.html" class="hover:text-gray-300">Search</a>
+                <a href="index.html" class="hover:text-gray-300 transition-colors">Home</a>
+                <a href="explore.html" class="hover:text-gray-300 transition-colors">Explore</a>
+                <a href="search.html" class="hover:text-gray-300 transition-colors">Search</a>
                 ${isAuthenticated ? `
                     <a href="library.html" class="hover:text-gray-300">My Library</a>
                     <button id="logout-btn" class="hover:text-gray-300">Logout</button>

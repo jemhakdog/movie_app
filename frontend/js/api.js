@@ -105,6 +105,23 @@ class ApiClient {
         return await this.request('/api/v1/content/discovery/tv/popular');
     }
 
+    async exploreContent(filters) {
+        const params = new URLSearchParams();
+
+        params.append('media_type', filters.mediaType || 'all');
+        params.append('page', filters.page || 1);
+        params.append('sort_by', filters.sortBy || 'popularity.desc');
+
+        if (filters.genreId) params.append('genre_id', filters.genreId);
+        if (filters.year) params.append('year', filters.year);
+        if (filters.language) params.append('language', filters.language);
+        if (filters.voteAverageGte !== undefined && filters.voteAverageGte !== null) params.append('vote_average_gte', filters.voteAverageGte);
+        if (filters.voteAverageLte !== undefined && filters.voteAverageLte !== null) params.append('vote_average_lte', filters.voteAverageLte);
+        if (filters.voteCountGte !== undefined && filters.voteCountGte !== null) params.append('vote_count_gte', filters.voteCountGte);
+
+        return await this.request(`/api/v1/content/discovery/explore?${params.toString()}`);
+    }
+
     // Media Details
     async getMovieDetails(movieId) {
         return await this.request(`/api/v1/media/movies/${movieId}`);

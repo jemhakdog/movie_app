@@ -3,7 +3,7 @@ from typing import Optional, Dict, Any
 import tmdbsimple as tmdb
 from app.services.tmdb_service import tmdb_service
 from app.core.exceptions import TMDBException
-from core.security import get_current_user
+from app.core.security import get_current_user
 from app.schemas.user import UserRead as User
 from app.services.cache_service import cache_response, RedisCacheService
 

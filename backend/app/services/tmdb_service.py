@@ -359,6 +359,163 @@ class TMDBService:
             logger.error(f"Error fetching all seasons and episodes for TV ID {tv_id}: {str(e)}")
             raise TMDBException(f"Failed to fetch all seasons and episodes: {str(e)}")
 
+    def explore_content(
+        self,
+        media_type: str = "all",
+        genre_id: Optional[int] = None,
+        year: Optional[int] = None,
+        language: Optional[str] = None,
+        sort_by: str = "popularity.desc",
+        page: int = 1,
+        vote_average_gte: Optional[float] = None,
+        vote_average_lte: Optional[float] = None,
+        vote_count_gte: Optional[int] = None
+    ) -> Dict[str, Any]:
+        """
+        Explore content with various filters.
+
+        Args:
+            media_type: Type of media (movie, tv, person, all)
+            genre_id: Filter by genre ID
+            year: Filter by release year
+            language: Filter by language code (e.g., 'en')
+            sort_by: Sort results by criteria
+            page: Page number for pagination
+            vote_average_gte: Minimum vote average (0-10)
+            vote_average_lte: Maximum vote average (0-10)
+            vote_count_gte: Minimum number of votes
+
+        Returns:
+            Dictionary containing filtered media data
+        """
+        try:
+            # Use Discover to get filtered content
+            discover = tmdb.Discover()
+
+            # Prepare parameters for the discovery
+            params = {
+                'sort_by': sort_by,
+                'page': page,
+            }
+
+            # Add filters based on media type
+            if media_type == "movie":
+                if genre_id:
+                    params['with_genres'] = genre_id
+                if year:
+                    params['year'] = year
+                if language:
+                    params['with_original_language'] = language
+                if vote_average_gte is not None:
+                    params['vote_average.gte'] = vote_average_gte
+                if vote_average_lte is not None:
+                    params['vote_average.lte'] = vote_average_lte
+                if vote_count_gte is not None:
+                    params['vote_count.gte'] = vote_count_gte
+
+                response = discover.movie(**params)
+                # Add media_type to results for consistency
+                for result in response.get('results', []):
+                    result['media_type'] = 'movie'
+
+            elif media_type == "tv":
+                if genre_id:
+                    params['with_genres'] = genre_id
+                if year:
+                    params['first_air_date_year'] = year
+                if language:
+                    params['with_original_language'] = language
+                if vote_average_gte is not None:
+                    params['vote_average.gte'] = vote_average_gte
+                if vote_average_lte is not None:
+                    params['vote_average.lte'] = vote_average_lte
+                if vote_count_gte is not None:
+                    params['vote_count.gte'] = vote_count_gte
+
+                response = discover.tv(**params)
+                # Add media_type to results for consistency
+                for result in response.get('results', []):
+                    result['media_type'] = 'tv'
+
+            elif media_type == "person":
+                # For people, we'll use search instead of discover
+                # This is a simplified approach as discover doesn't have good person support
+                search = tmdb.Search()
+                if year or genre_id:
+                    # For person, we can't really filter by year or genre using discover
+                    # So we'll do a basic search and return the results
+                    response = search.person(query="a", page=page)  # "a" is just a placeholder
+                else:
+                    response = search.person(query="a", page=page)
+                # Add media_type to results for consistency
+                for result in response.get('results', []):
+                    result['media_type'] = 'person'
+
+            else:  # all or any other type
+                # For 'all' media type, we'll make separate calls to discover movie and tv
+                # and combine the results
+                movie_params = params.copy()
+                tv_params = params.copy()
+
+                if genre_id:
+                    movie_params['with_genres'] = genre_id
+                    tv_params['with_genres'] = genre_id
+                if year:
+                    movie_params['year'] = year
+                    tv_params['first_air_date_year'] = year
+                if language:
+                    movie_params['with_original_language'] = language
+                    tv_params['with_original_language'] = language
+                if vote_average_gte is not None:
+                    movie_params['vote_average.gte'] = vote_average_gte
+                    tv_params['vote_average.gte'] = vote_average_gte
+                if vote_average_lte is not None:
+                    movie_params['vote_average.lte'] = vote_average_lte
+                    tv_params['vote_average.lte'] = vote_average_lte
+                if vote_count_gte is not None:
+                    movie_params['vote_count.gte'] = vote_count_gte
+                    tv_params['vote_count.gte'] = vote_count_gte
+
+                movie_response = discover.movie(**movie_params)
+                tv_response = discover.tv(**tv_params)
+
+                # Combine results, alternating between movies and TV shows
+                all_results = []
+                movie_results = movie_response.get('results', [])
+                tv_results = tv_response.get('results', [])
+
+                # Add media_type to results for consistency
+                for result in movie_results:
+                    result['media_type'] = 'movie'
+                    all_results.append(result)
+
+                for result in tv_results:
+                    result['media_type'] = 'tv'
+                    all_results.append(result)
+
+                # Sort combined results by popularity (or another metric)
+                all_results.sort(key=lambda x: x.get('popularity', 0), reverse=True)
+
+                # Adjust pagination
+                total_results = len(all_results)
+                total_pages = (total_results + 19) // 20  # 20 items per page
+                start_idx = (page - 1) * 20
+                end_idx = min(start_idx + 20, total_results)
+                paginated_results = all_results[start_idx:end_idx]
+
+                response = {
+                    'page': page,
+                    'results': paginated_results,
+                    'total_results': total_results,
+                    'total_pages': total_pages
+                }
+
+            return self._format_response(response)
+
+        except Exception as e:
+            logger.error(f"Error exploring content with filters: {str(e)}")
+            raise TMDBException(f"Failed to explore content: {str(e)}")
+
     def _format_response(self, response: Any) -> Dict[str, Any]:
         """
         Format TMDB response to a consistent structure.

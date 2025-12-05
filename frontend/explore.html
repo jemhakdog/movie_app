@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore - StreamFlix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom scrollbar for horizontal scrolling */
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .filter-button {
+            @apply px-4 py-2 rounded-full text-sm font-medium transition-colors;
+        }
+        .filter-button.active {
+            @apply bg-red-600 text-white;
+        }
+        .filter-button:not(.active) {
+            @apply bg-gray-700 text-gray-200 hover:bg-gray-600;
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans antialiased">
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 pt-20">
+        <h1 class="text-3xl font-bold mb-8 text-white">Explore Content</h1>
+
+        <!-- Filters Section -->
+        <div class="bg-gray-900 p-6 rounded-xl mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Media Type Filter -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Content Type</label>
+                    <select id="media-type" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-red-600">
+                        <option value="all">All</option>
+                        <option value="movie">Movies</option>
+                        <option value="tv">TV Shows</option>
+                        <option value="person">People</option>
+                    </select>
+                </div>
+
+                <!-- Genre Filter -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Genre</label>
+                    <select id="genre" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-red-600">
+                        <option value="">All Genres</option>
+                    </select>
+                </div>
+
+                <!-- Year Filter -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Year</label>
+                    <input type="number" id="year" min="1900" max="2030" placeholder="Year" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-red-600">
+                </div>
+
+                <!-- Sort By Filter -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Sort By</label>
+                    <select id="sort-by" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-red-600">
+                        <option value="popularity.desc">Popularity Desc</option>
+                        <option value="popularity.asc">Popularity Asc</option>
+                        <option value="vote_average.desc">Rating Desc</option>
+                        <option value="vote_average.asc">Rating Asc</option>
+                        <option value="release_date.desc">Release Date Desc</option>
+                        <option value="release_date.asc">Release Date Asc</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Additional Filters -->
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Min Rating</label>
+                    <input type="number" id="min-rating" min="0" max="10" step="0.1" placeholder="0-10" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-red-600">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Max Rating</label>
+                    <input type="number" id="max-rating" min="0" max="10" step="0.1" placeholder="0-10" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-red-600">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Min Votes</label>
+                    <input type="number" id="min-votes" min="0" placeholder="Min votes" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-red-600">
+                </div>
+            </div>
+
+            <!-- Apply Filters Button -->
+            <div class="mt-6 flex justify-end">
+                <button id="apply-filters" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-bold transition-colors">
+                    Apply Filters
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <section>
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold text-white">Results</h2>
+                <div id="results-count" class="text-gray-400"></div>
+            </div>
+            
+            <div id="results-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                <!-- Content will be loaded here -->
+            </div>
+            
+            <!-- Pagination -->
+            <div id="pagination" class="flex justify-center mt-8 space-x-2">
+                <!-- Pagination buttons will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 py-8 mt-12 text-center text-gray-500">
+        <p>&copy; 2025 StreamFlix. All rights reserved.</p>
+    </footer>
+
+    <script type="module" src="js/explore.js"></script>
+</body>
+</html>
